@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ p.name }} — {{ p.role }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<div class="page">
+
+  <nav>
+    <div class="nav-logo">ys<span>.</span>dev</div>
+    <div class="nav-links">
+      <a href="#about">about</a>
+      <a href="#experience">experience</a>
+      <a href="#projects">projects</a>
+      <a href="#skills">skills</a>
+      <a href="#learning">goals</a>
+      <a href="#contact">contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero wrap">
+    <span class="hero-kicker">aiming toward AI/ML software engineering — 2027 batch</span>
+    <h1>{{ p.name }}<br><span class="accent">{{ p.role }}</span></h1>
+    <p class="hero-sub">{{ p.tagline }} — full-stack developer building
+      toward AI/ML engineering, one shipped model at a time.</p>
+
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View projects</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+
+    <div class="terminal">
+      <div class="terminal-head"><span></span><span></span><span></span></div>
+      <div class="terminal-body">
+        {% for line in p.terminal_lines %}
+        <div class="line" data-text="{{ line }}"></div>
+        {% endfor %}
+        <span class="terminal-cursor"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <span class="eyebrow reveal">01 / about</span>
+      <h2 class="section-title reveal">A little about me</h2>
+      <div class="about-grid">
+        <div class="profile-photo reveal">
+          <img src="{{ url_for('static', filename='img/profile.jpg') }}" alt="{{ p.name }}">
+        </div>
+        <div class="about-text reveal">
+          <p>{{ p.bio }}</p>
+          <div class="about-meta">
+            <span class="meta-pill"><b>Career focus:</b> AI/ML software engineering</span>
+            <span class="meta-pill"><b>Currently:</b> Full-stack @ ICAR-NSRI</span>
+            <span class="meta-pill"><b>Based in:</b> {{ p.location }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <span class="eyebrow reveal">02 / experience</span>
+      <h2 class="section-title reveal">Where I've worked</h2>
+      <div class="timeline">
+        {% for job in p.experience %}
+        <div class="tl-item reveal">
+          <span class="tl-period">{{ job.period }}</span>
+          <div class="tl-role">{{ job.role }}</div>
+          <div class="tl-org">{{ job.org }}</div>
+          <ul>
+            {% for pt in job.points %}<li>{{ pt }}</li>{% endfor %}
+          </ul>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <span class="eyebrow reveal">03 / projects</span>
+      <h2 class="section-title reveal">Things I've built</h2>
+      <div class="project-grid">
+        {% for proj in p.projects %}
+        <div class="project-card reveal{% if proj.featured %} project-featured{% endif %}">
+          <span class="project-period">{{ proj.period }}{% if proj.featured %} · ML PROJECT{% endif %}</span>
+          <h3>{{ proj.name }}</h3>
+          <ul>
+            {% for pt in proj.points %}<li>{{ pt }}</li>{% endfor %}
+          </ul>
+          <div class="stack">
+            {% for s in proj.stack %}<span>{{ s }}</span>{% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <span class="eyebrow reveal">04 / skills</span>
+      <h2 class="section-title reveal">Toolbox</h2>
+      <div class="skills-grid">
+        {% for group, items in p.skills.items() %}
+        <div class="skill-group reveal">
+          <h4>{{ group }}</h4>
+          <div class="skill-tags">
+            {% for item in items %}<span>{{ item }}</span>{% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- LEARNING FOCUS -->
+  <section id="learning">
+    <div class="wrap">
+      <span class="eyebrow reveal">04b / right now</span>
+      <h2 class="section-title reveal">What I'm building toward</h2>
+      <div class="ach-list">
+        {% for item in p.learning_focus %}
+        <div class="ach-item reveal">
+          <span class="tag" style="background:var(--violet);">GOAL</span>
+          <p>{{ item }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- POSITIONS OF RESPONSIBILITY -->
+  <section id="positions">
+    <div class="wrap">
+      <span class="eyebrow reveal">05 / leadership</span>
+      <h2 class="section-title reveal">Positions of responsibility</h2>
+      <div class="timeline">
+        {% for pos in p.positions %}
+        <div class="tl-item reveal">
+          <span class="tl-period">{{ pos.period }}</span>
+          <div class="tl-role">{{ pos.role }}</div>
+          <ul>
+            {% for pt in pos.points %}<li>{{ pt }}</li>{% endfor %}
+          </ul>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="wrap">
+      <span class="eyebrow reveal">06 / education</span>
+      <h2 class="section-title reveal">Academic background</h2>
+      <table class="edu-table reveal">
+        <thead>
+          <tr><th>Degree</th><th>Board / University</th><th>Institute</th><th>Year</th><th>Score</th></tr>
+        </thead>
+        <tbody>
+          {% for e in p.education %}
+          <tr>
+            <td>{{ e.degree }}</td>
+            <td>{{ e.board }}</td>
+            <td>{{ e.institute }}</td>
+            <td>{{ e.year }}</td>
+            <td class="edu-score">{{ e.score }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div style="margin-top:48px;">
+        <h4 style="font-family:var(--mono); font-size:13px; color:var(--amber); text-transform:uppercase; letter-spacing:.05em; margin-bottom:16px;" class="reveal">Core coursework</h4>
+        <div class="course-tags reveal">
+          {% for c in p.courses %}<span>{{ c }}</span>{% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements">
+    <div class="wrap">
+      <span class="eyebrow reveal">07 / achievements</span>
+      <h2 class="section-title reveal">Milestones</h2>
+      <div class="ach-list">
+        {% for a in p.achievements %}
+        <div class="ach-item reveal">
+          <span class="tag">TCS</span>
+          <p>{{ a }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap contact">
+      <span class="eyebrow reveal">08 / contact</span>
+      <h2 class="section-title reveal">Let's build something</h2>
+      <p class="reveal" style="color:var(--text-dim); max-width:520px; font-size:16px;">
+        Open to full-stack developer roles and internships. Reach out by email or phone.
+      </p>
+      <div class="contact-links reveal">
+        <a href="mailto:{{ p.email }}">✉ {{ p.email }}</a>
+        <a href="tel:{{ p.phone }}">☎ {{ p.phone }}</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; {{ p.name }} — built with Flask + Three.js
+  </footer>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="{{ url_for('static', filename='js/background.js') }}"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
